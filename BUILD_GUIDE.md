@@ -37,7 +37,7 @@ Time: about 8–12 hours of work, spread over a few evenings.
 1. **PCB:** upload `pcb/PSU42V_v7.1_Gerbers_JLCPCB.zip` to JLCPCB.
    - 2 layers, 1.6 mm, **2 oz copper** (important)
    - Optional: assembly of **only U5 (INA180)**, the only SMD part. If you solder it yourself it's SOT-23-5, small but doable with flux.
-2. **Parts:** follow `docs/Shopping_List_Egypt.md`. Buy the hard parts from LCSC in the same order as the PCB.
+2. **Parts:** follow `docs/Shopping_List_Belgium.md` (or `docs/Shopping_List_Egypt.md`). Buy the hard parts from LCSC in the same order as the PCB.
 3. While you wait, do steps 2.1–2.5.
 
 ---
