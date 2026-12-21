@@ -11,7 +11,7 @@ A 0–36 V / 0–3 A (70 W) lab power supply. It runs from a 42 V input and uses
 
 | Folder | Contents |
 |---|---|
-| `docs/` | Full design document in English, Arabic and Spanish (PDF), and shopping lists for [Belgium/EU](docs/Shopping_List_Belgium.md) and [Egypt](docs/Shopping_List_Egypt.md) |
+| `docs/` | Full design document in English, Arabic and Spanish (PDF), and a [shopping list for Belgium/EU](docs/Shopping_List_Belgium.md) |
 | `schematic/` | 4-sheet schematic (PDF) and the script that draws it |
 | `pcb/` | KiCad 7 project, Gerbers (zip ready for JLCPCB), BOM, and the scripts that generate the board |
 | `firmware/` | Arduino sketch (`psu_v7_3/`) and the compiled `.hex`. OLED + knob front panel, and USB serial (`V12`, `I1.5`, `OFF`, `?`). Older versions are in `firmware/old/`. |
