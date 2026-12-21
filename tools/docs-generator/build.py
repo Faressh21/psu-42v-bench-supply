@@ -1,8 +1,7 @@
 import sys, html, json, asyncio
 sys.path.insert(0, './gen')
 import common
-from content_es import ES
-from content_ar import AR
+from content_nl import NL
 from content_en import EN
 
 CSS = r"""
@@ -113,7 +112,7 @@ def render(L):
 import os
 out='./out'; os.makedirs(out, exist_ok=True)
 jobs=[]
-for L in (EN, ES, AR):
+for L in (EN, NL):
     open(f'{out}/{L["file"]}.html','w').write(render(L))
     foot=(f'<div style="width:100%;font-family:Noto Sans,Noto Sans Arabic;font-size:7pt;color:#6b7280;padding:0 13mm;'
           f'display:flex;justify-content:space-between;direction:{"rtl" if L["rtl"] else "ltr"}">'
