@@ -1,5 +1,7 @@
 # Build guide: 42 V Bench PSU v7.3
 
+> ⚠️ **Do not build v7.x yet.** An external review found critical problems: current sensing can be bypassed through ground, and a shorted Q1 puts 42 V on the output. See [docs/Design_Review_v7.md](docs/Design_Review_v7.md). This guide stays here as reference for the fixed version.
+
 Build it **in stages**. After each stage you measure something, so a mistake shows up before anything gets hot.
 Do not skip stages and do not go to 42 V before stage 4.
 
@@ -18,7 +20,7 @@ Time: about 8–12 hours of work, spread over a few evenings.
 
 ### Things you need for testing
 - **Bulb limiter:** a 12 V / 21 W car bulb in a holder, wired in series with the 42 V charger. If something is shorted, the bulb lights up instead of something burning. This is the cheapest protection there is.
-- **Loads:** a 12 V car bulb, and a 10 Ω 25 W or larger power resistor (or several 10 W resistors)
+- **Loads:** a 12 V car bulb, and a 10 Ω power resistor rated **100 W or more** (e.g. an aluminium-housed resistor on a heatsink). Always check the power first: P = V² / R must stay below the resistor's rating.
 - A 24 V supply for stage 3. Any 24 V adapter of 1 A or more is fine.
 
 ### ⚠️ Safety
@@ -208,9 +210,9 @@ Supply: the 42 V charger **through the bulb limiter**, or a 24 V adapter.
 1. Use the 42 V charger, **first through the bulb**, with no load and the output at `V0`.
 2. Step through `V5`, `V12`, `V24`, `V36` and check each with the multimeter.
 3. Remove the bulb (connect the charger directly). Then load step by step:
-   1. 10 Ω at `V10` → 1 A
-   2. `V20` → 2 A
-   3. `I3` `V30` → 3 A, but the 70 W power limit holds it to about 2.3 A
+   1. 10 Ω at `V10` → 1 A, 10 W in the resistor
+   2. `V20` → 2 A, 40 W
+   3. `I3` `V30`: the 70 W power limit holds it to about 26.5 V / 2.65 A, so 70 W in the resistor (this is why it must be rated 100 W)
 4. Run for 10 minutes. Watch **T**: the fan should start at 50 °C. The heatsink must stay comfortable to touch, below about 60 °C.
 5. **Hardware over-current trip:** set `I3` and briefly short the output. If the current goes past about 3.5 A, a **FAULT** is latched. Press the **RESET** button to clear it.
 

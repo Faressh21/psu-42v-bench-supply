@@ -5,7 +5,9 @@ A 0–36 V / 0–3 A (70 W) lab power supply. It runs from a 42 V input and uses
 
 ![PCB preview](pcb/PCB_preview.png)
 
-**👉 To build it, follow [BUILD_GUIDE.md](BUILD_GUIDE.md).**
+> ⚠️ **Status: not ready to build.** An external design review found critical issues in v7.x (current sensing can be bypassed through ground; a shorted Q1 puts 42 V on the output). The fixes are planned for v8. See **[docs/Design_Review_v7.md](docs/Design_Review_v7.md)**.
+
+The build guide ([BUILD_GUIDE.md](BUILD_GUIDE.md)) stays as reference. To learn the basics behind this project, see [docs/Learning_Guide.md](docs/Learning_Guide.md).
 
 ## What's inside
 
