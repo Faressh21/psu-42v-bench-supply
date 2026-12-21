@@ -1,0 +1,60 @@
+Qty,References,Value,Footprint
+1,J1,42V IN,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+1,F1,3.15A T,Fuseholder_Clip-5x20mm_Littelfuse_100_Inline_P20.50x4.60mm_D1.30mm_Horizontal
+1,D2,1.5KE51A,D_DO-201AE_P15.24mm_Horizontal
+1,C1,470u/100V,CP_Radial_D18.0mm_P7.50mm
+2,C2 C8,2.2u/100V,C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+1,R1,330k 1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+1,R2,18k 1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+2,C9 C18,10n,C_Disc_D5.0mm_W2.5mm_P5.00mm
+1,J3,AUX IN (to 80-100V buck module),PinHeader_1x02_P2.54mm_Vertical
+1,J4,AUX OUT (12V from module),PinHeader_1x02_P2.54mm_Vertical
+1,U2,LM7805,TO-220-3_Vertical
+2,C10 C12,10u/25V,CP_Radial_D5.0mm_P2.00mm
+8,C11 C13 C15 C16 C20 C21 C22 C23,100n,C_Disc_D5.0mm_W2.5mm_P5.00mm
+1,U3,IR2104,DIP-8_W7.62mm
+1,D1,UF4007,D_DO-41_SOD81_P10.16mm_Horizontal
+1,C3,1u/25V X7R,C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+1,C14,1u/25V,C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+3,R3 R4 R10,10R,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+2,Q1 Q2,IRF540N,TO-220-3_Vertical
+6,R7 R8 R16 R23 R24 R25,10k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+2,D4 D5,18V Zener,D_DO-35_SOD27_P7.62mm_Horizontal
+1,R6,6R8 0.5W,R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal
+1,C4,1n5/100V C0G,C_Disc_D5.0mm_W2.5mm_P5.00mm
+1,L1,470uH 6A,L_Toroid_Vertical_L33.0mm_W17.8mm_P12.70mm_Pulse_KM-5
+2,C5 C6,470u/50V,CP_Radial_D12.5mm_P5.00mm
+1,C7,10u/50V X7R,C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+1,R5,3k3 2W,R_Axial_DIN0617_L17.0mm_D6.0mm_P20.32mm_Horizontal
+1,F2,4A,Fuseholder_Clip-5x20mm_Littelfuse_100_Inline_P20.50x4.60mm_D1.30mm_Horizontal
+1,D3,SR5100,D_DO-201AD_P15.24mm_Horizontal
+1,J2,OUT,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+1,R9,0R02 3W,R_Axial_DIN0617_L17.0mm_D6.0mm_P25.40mm_Horizontal
+1,D6,1N5819,D_DO-41_SOD81_P10.16mm_Horizontal
+1,U5,INA180A1,SOT-23-5
+2,R11 R27,100R,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+1,C17,1n,C_Disc_D5.0mm_W2.5mm_P5.00mm
+3,R12 R13 R19,1k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+1,U4,LM4040-2.5,TO-92_Inline_Wide
+1,C19,10u,CP_Radial_D5.0mm_P2.00mm
+1,R14,150k 1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+2,R15 R26,10k 1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+1,U6,LM393,DIP-8_W7.62mm
+1,RV1,10k (1.40V),Potentiometer_Bourns_3296W_Vertical
+1,R17,1M,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+2,R18 R22,4k7,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+1,R20,20k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+1,R21,10M,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+1,Q3,IRF540N (brake),TO-220-3_Vertical
+1,F3,PTC 60V/0.3A,Fuse_Bourns_MF-RG300
+1,J5,BRAKE RES 47R/10W,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+1,U7,74HC08,DIP-14_W7.62mm
+1,A1,Arduino Nano,Arduino_Nano
+1,J6,NTC 10k B3950,PinHeader_1x02_P2.54mm_Vertical
+1,J7,FAN 12V,PinHeader_1x02_P2.54mm_Vertical
+1,Q4,2N7000,TO-92_Inline_Wide
+1,D7,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal
+1,J8,RESET BTN,PinHeader_1x02_P2.54mm_Vertical
+1,J9,UI: 5V GND SDA SCL ENC_A ENC_B ENC_SW,PinHeader_1x07_P2.54mm_Vertical
+1,NT1,0R wire link = STAR POINT (AGND-PGND),R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+4,H1 H2 H3 H4,M3,MountingHole_3.2mm_M3
