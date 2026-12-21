@@ -1,4 +1,4 @@
-# 42 V Bench Power Supply, v7.2
+# 42 V Bench Power Supply, v7.3
 
 A 0–36 V / 0–3 A (70 W) lab power supply. It runs from a 42 V input and uses a synchronous buck converter
 (IR2104 + 2× IRF540N) controlled by an Arduino Nano at 31.25 kHz.
@@ -14,13 +14,13 @@ A 0–36 V / 0–3 A (70 W) lab power supply. It runs from a 42 V input and uses
 | `docs/` | Full design document in English, Arabic and Spanish (PDF), and a shopping list for Egypt |
 | `schematic/` | 4-sheet schematic (PDF) and the script that draws it |
 | `pcb/` | KiCad 7 project, Gerbers (zip ready for JLCPCB), BOM, and the scripts that generate the board |
-| `firmware/` | Arduino sketch (`psu_v7_2/psu_v7_2.ino`) and the compiled `.hex`. Control it over USB serial: `V12`, `I1.5`, `?` |
+| `firmware/` | Arduino sketch (`psu_v7_3/`) and the compiled `.hex`. OLED + knob front panel, and USB serial (`V12`, `I1.5`, `OFF`, `?`). Older versions are in `firmware/old/`. |
 | `simulation/` | Firmware-in-the-loop simulation: simavr runs the real firmware against a model of the power stage |
 | `tools/docs-generator/` | Scripts that generate the PDFs |
 
 ## Status
-- Firmware v7.2 compiles with 0 warnings: 8.2 KB flash (25 %), 252 B RAM. It adds USB serial control.
-- Simulation (re-run on v7.2) passes all 9 scenarios: start-up, CC mode, power limit, short circuit, over-temperature, input over-voltage.
+- Firmware v7.3 compiles with 0 warnings: 12.9 KB flash (39 %), 630 B RAM. Its OLED driver is interrupt-driven, so the 1 kHz control loop is never blocked: a control pass averages 0.70 ms, the same as without the screen.
+- Simulation (re-run on v7.3) passes all 9 safety scenarios (start-up, CC mode, power limit, short circuit, over-temperature, input over-voltage). A 10th scenario drives the real knob and screen, and the screens it records are in `simulation/ui_shots.png`.
 - PCB DRC shows 0 clearance errors and 0 unconnected pads.
 
 ## Before ordering or building

@@ -1,4 +1,4 @@
-# Build guide: 42 V Bench PSU v7.2
+# Build guide: 42 V Bench PSU v7.3
 
 Build it **in stages**. After each stage you measure something, so a mistake shows up before anything gets hot.
 Do not skip stages and do not go to 42 V before stage 4.
@@ -38,14 +38,14 @@ Time: about 8–12 hours of work, spread over a few evenings.
    - 2 layers, 1.6 mm, **2 oz copper** (important)
    - Optional: assembly of **only U5 (INA180)**, the only SMD part. If you solder it yourself it's SOT-23-5, small but doable with flux.
 2. **Parts:** follow `docs/Shopping_List_Egypt.md`. Buy the hard parts from LCSC in the same order as the PCB.
-3. While you wait, do steps 2.1–2.3.
+3. While you wait, do steps 2.1–2.5.
 
 ---
 
 ## 2. Preparation (while the PCB is shipping)
 
 ### 2.1 Arduino Nano firmware
-1. Open `firmware/psu_v7_2/psu_v7_2.ino` in the Arduino IDE.
+1. Open `firmware/psu_v7_3/psu_v7_3.ino` in the Arduino IDE. `oled.h` must stay in the same folder. No extra libraries are needed.
 2. Select Tools → Board → **Arduino Nano**, and Processor → **ATmega328P** (the *new* bootloader).
    - If uploading only works with "ATmega328P (Old Bootloader)", your Nano has an old bootloader. The watchdog can then make it reset over and over.
    - Fix: burn the new bootloader with a second Arduino as ISP (Tools → Burn Bootloader). There are many tutorials for this.
@@ -58,10 +58,36 @@ Time: about 8–12 hours of work, spread over a few evenings.
 | `V12` | Output 12.00 V (0–36) |
 | `I1.5` | Current limit 1.5 A (0–3) |
 | `?` | Print the status now |
+| `OFF` | Output off (`V…` turns it back on) |
 
-The output starts at **0 V** on every power-up. The OLED and encoder connector (J9) is wired, but the screen menu is not written yet. Serial is the interface for now.
+### 2.3 Front panel: OLED + knob
+![Screen](simulation/ui_shots.png)
+*These screens were drawn by the real firmware running in the simulator.*
 
-### 2.3 Check two pinouts (don't skip this)
+| Action | Effect |
+|---|---|
+| **Hold the knob 0.7 s** | Output **ON / OFF**. The output is always OFF at power-up. |
+| **Short press** | Select **V**, then **I**, then back to none. The `>` marker shows what is selected. |
+| **Turn** | Change the selected value. The step is 0.1 V / 0.01 A. |
+| **Hold while editing** | Coarse step: 1 V / 0.1 A |
+| **RESET button (J8)** | Clears a latched FAULT |
+
+- The screen shows the measured V and A in big digits, the set-points, Vin, temperature and watts, plus a status line (ON CV, ON CC, OFF, FAULT, INPUT TOO LOW and so on).
+- Set-points are saved automatically 3 s after the last change, and come back at the next power-up.
+- Edit mode ends by itself after 8 s.
+
+**Wiring to J9** (pin 1 = square pad):
+
+| J9 pin | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Signal | +5V | GND | SDA | SCL | ENC_A | ENC_B | ENC_SW |
+| OLED 0.96" (I²C) | VCC | GND | SDA | SCL | | | |
+| KY-040 knob | + | GND | | | CLK | DT | SW |
+
+- The knob turns the wrong way? Set `ENC_DIR = -1` at the top of the firmware.
+- The screen stays black? Some modules use address 0x3D: set `OLED_ADDR = 0x3D`.
+
+### 2.4 Check two pinouts (don't skip this)
 | Part | The board expects | Check in the datasheet |
 |---|---|---|
 | LM4040-2.5 (TO-92), U4 | pin 1 = **K (cathode)**, pin 2 = **A (anode)**, pin 3 = not used | Pinout differs between makers |
@@ -69,7 +95,7 @@ The output starts at **0 V** on every power-up. The OLED and encoder connector (
 
 If your part is different, bend the legs so each pin reaches the right pad.
 
-### 2.4 Set the XL7015 module to 12 V **before** connecting it
+### 2.5 Set the XL7015 module to 12 V **before** connecting it
 1. Feed it 20–42 V on its input, with nothing connected to its output.
 2. Turn its trimmer until the output reads **12.0 V**.
 3. Then wire it:
@@ -96,7 +122,7 @@ Check each part's value **before** you solder it. **Don't put the ICs in their s
    - D1 UF4007, D6 1N5819, D7 1N4148, D4/D5 18 V zeners, D2 1.5KE51A, D3 SR5100
 4. **IC sockets:** U3 (8 pins), U6 (8 pins), U7 (14 pins). The notch must match the silkscreen.
 5. **Small ceramic capacitors** (100 nF, 10 nF, 1 nF, 1.5 nF)
-6. **TO-92 parts:** U4 (LM4040) and Q4 (2N7000), following the pinout check in 2.3
+6. **TO-92 parts:** U4 (LM4040) and Q4 (2N7000), following the pinout check in 2.4
 7. **RV1 trimmer, the PTC (F3), film capacitors** C2, C8, C3, C14, C7
 8. **Electrolytic capacitors:** + goes to the square pad. ⚠️ A reversed capacitor at 42 V explodes.
    - C1 470 µF/100 V, C5/C6 470 µF/50 V, C10/C12/C19 10 µF
@@ -211,7 +237,7 @@ Upload again. Typical accuracy afterwards is ±0.5 % for voltage and ±1 % for c
 |---|---|
 | Bulb stays lit at power-up | Short: reversed D2, a reversed electrolytic capacitor, or a MOSFET tab touching the heatsink |
 | No 12 V | XL7015 not set or wired backwards (check J3/J4) |
-| VREF is not 2.50 V | LM4040 reversed (step 2.3), or R13 is wrong |
+| VREF is not 2.50 V | LM4040 reversed (step 2.4), or R13 is wrong |
 | FAULT right away, won't clear | TRIP low: RV1 not set (1.40 V), INA180 orientation, or R10/R11 |
 | Output stuck at 0, no FAULT | Vin outside 36–46 V (UVLO), T above 85, or SD_CTRL never goes high (check U7 74HC08) |
 | Output goes straight to maximum | Q1 shorted, or a wrong divider (R14/R15) |
@@ -222,6 +248,5 @@ Upload again. Typical accuracy afterwards is ±0.5 % for voltage and ±1 % for c
 ---
 
 ## 10. Next steps
-- OLED and encoder menu, through J9. The hardware is already wired.
 - An enclosure with front-panel binding posts and a power switch.
 - Fine-tune the control loop with a scope (step-load test).

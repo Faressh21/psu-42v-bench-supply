@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 C=./core/avr; B=./fw/build
-F="-mmcu=atmega328p -DF_CPU=16000000L -DARDUINO=10819 -DARDUINO_AVR_NANO -DARDUINO_ARCH_AVR -Os -ffunction-sections -fdata-sections -flto -I$C/cores/arduino -I$C/variants/eightanaloginputs"
+F="-mmcu=atmega328p -DF_CPU=16000000L -DARDUINO=10819 -DARDUINO_AVR_NANO -DARDUINO_ARCH_AVR -Os -ffunction-sections -fdata-sections -flto -I$C/cores/arduino -I$C/variants/eightanaloginputs -I./fw/psu_v7_3"
 cd $B; rm -f *.o
 for f in $C/cores/arduino/*.c; do avr-gcc $F -std=gnu11 -fno-fat-lto-objects -c $f -o $(basename $f).o; done
 for f in $C/cores/arduino/*.cpp; do avr-g++ $F -std=gnu++11 -fpermissive -fno-exceptions -fno-threadsafe-statics -c $f -o $(basename $f).o; done
