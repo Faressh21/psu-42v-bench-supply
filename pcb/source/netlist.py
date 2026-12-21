@@ -27,7 +27,7 @@ F = dict(
  POT="Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical",
  L="Inductor_THT:L_Toroid_Vertical_L33.0mm_W17.8mm_P12.70mm_Pulse_KM-5",
  NANO="Module:Arduino_Nano",
- TIE="NetTie:NetTie-2_SMD_Pad2.0mm",
+ TIE="NetTie:NetTie-2_SMD_Pad0.5mm",
  MH="MountingHole:MountingHole_3.2mm_M3",
 )
 
@@ -66,7 +66,7 @@ two('R7', 'R', '10k', 'G1', 'SW')
 two('R8', 'R', '10k', 'G2', 'PGND')
 two('D4', 'DO35', '18V Zener', 'G1', 'SW')
 two('D5', 'DO35', '18V Zener', 'G2', 'PGND')
-two('R6', 'R1W', '6R8 0.5W', 'SW', 'SNB')
+two('R6', 'R', '6R8 0.5W (0207 size)', 'SW', 'SNB')
 two('C4', 'C', '1n5/100V C0G', 'SNB', 'PGND')
 two('L1', 'L', '470uH 6A', 'SW', 'VOUT')
 two('C5', 'CP12', '470u/50V', 'VOUT', 'PGND')
@@ -79,9 +79,12 @@ two('J2', 'TB2', 'OUT', 'OUTP', 'OUTN')
 # ---------- current sense ----------
 two('R9', 'RSH', '0R02 3W', 'OUTN', 'PGND')
 two('D6', 'DO41', '1N5819', 'OUTN', 'PGND')
-two('R10', 'R', '10R', 'OUTN', 'INA_INP')
-add('U5', 'SOT235', 'INA180A1', {'1': 'INA_OUT', '2': 'AGND', '3': 'INA_INP', '4': 'PGND', '5': '+5V'})
+two('R10', 'R', '10R', 'ISNS_P', 'INA_INP')
+add('U5', 'SOT235', 'INA180A1', {'1': 'INA_OUT', '2': 'AGND', '3': 'INA_INP', '4': 'ISNS_N', '5': '+5V'})
 two('C16', 'C', '100n', '+5V', 'AGND')
+# Kelvin sense: the INA180 inputs join OUTN/PGND only at the shunt pads (net ties, copper only)
+two('NT2', 'TIE', 'Kelvin + (at R9 pad 1)', 'OUTN', 'ISNS_P')
+two('NT3', 'TIE', 'Kelvin - (at R9 pad 2)', 'PGND', 'ISNS_N')
 two('R11', 'R', '100R', 'INA_OUT', 'CMP_IN')
 two('C17', 'C', '1n', 'CMP_IN', 'AGND')
 two('R12', 'R', '1k', 'INA_OUT', 'ADC_I')

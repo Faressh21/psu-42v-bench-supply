@@ -20,7 +20,7 @@ Qty,References,Value,Footprint
 2,Q1 Q2,IRF540N,TO-220-3_Vertical
 6,R7 R8 R16 R23 R24 R25,10k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
 2,D4 D5,18V Zener,D_DO-35_SOD27_P7.62mm_Horizontal
-1,R6,6R8 0.5W,R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal
+1,R6,6R8 0.5W (0207 size),R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
 1,C4,1n5/100V C0G,C_Disc_D5.0mm_W2.5mm_P5.00mm
 1,L1,470uH 6A,L_Toroid_Vertical_L33.0mm_W17.8mm_P12.70mm_Pulse_KM-5
 2,C5 C6,470u/50V,CP_Radial_D12.5mm_P5.00mm

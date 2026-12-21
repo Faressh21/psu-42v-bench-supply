@@ -59,11 +59,19 @@ def place(ref, x, y, rot=0):
     fp.Move(pcbnew.VECTOR2I(mm(x) - c.x, mm(y) - c.y))
 
 FIXED = {
- 'Q3': (24, 8, 0), 'Q1': (62, 8, 0), 'Q2': (80, 8, 0), 'J5': (7, 18, 90), 'F3': (24, 24, 0),
- 'J1': (7, 50, 90), 'F1': (26, 39, 0), 'D2': (26, 60, 0), 'C1': (48, 36, 0), 'C2': (58, 21, 0), 'C8': (70, 21, 0),
- 'U3': (92, 30, 0), 'L1': (128, 22, 0), 'R6': (102, 14, 90), 'C4': (102, 26, 0),
- 'C5': (152, 12, 0), 'C6': (168, 12, 0), 'C7': (160, 28, 0), 'R5': (158, 38, 0), 'F2': (158, 50, 0), 'D3': (158, 62, 0),
- 'J2': (174, 78, 270), 'R9': (152, 86, 0), 'D6': (152, 96, 0), 'U5': (140, 106, 0), 'C16': (146, 106, 90), 'NT1': (164, 108, 0),
+ # --- power stage: tight hot loop C2/C8 -> Q1 -> Q2 -> PGND (see POWER LOOP notes in finish.py) ---
+ 'Q3': (24, 8, 0), 'Q1': (62, 8, 0), 'Q2': (74, 8, 0), 'J5': (7, 18, 90), 'F3': (24, 24, 0),
+ 'J1': (7, 50, 90), 'F1': (26, 39, 0), 'D2': (26, 60, 0), 'C1': (49.5, 37, 0), 'C2': (64, 16.5, 0), 'C8': (64, 23.5, 0),
+ 'D4': (61.5, 11.8, 0), 'D5': (74, 11.8, 0),           # gate-source zeners straddle each MOSFET's G and S pins
+ 'L1': (93, 20, 90), 'R6': (81, 21, 270), 'C4': (81, 31, 270), 'R8': (74.8, 22.5, 270),
+ # gate driver: U3 turned so HO/VS/LO face the MOSFETs; bootstrap parts at its pins
+ 'U3': (72, 38, 180), 'R3': (58.3, 20, 90), 'R4': (70.3, 21.5, 90), 'C3': (63.5, 40, 90), 'D1': (72, 47, 0),
+ 'C15': (80, 41, 90), 'C14': (84.5, 41, 90),
+ 'C5': (114, 10, 0), 'C6': (130, 10, 0), 'C7': (114, 28, 0), 'R14': (140, 20, 90),
+ 'R5': (158, 38, 0), 'F2': (158, 50, 0), 'D3': (158, 62, 0),
+ # --- output terminal + shunt with Kelvin sense and the AGND/PGND star point at the shunt ---
+ 'J2': (174, 78, 270), 'R9': (152, 86, 0), 'NT2': (141.6, 86, 0), 'NT3': (162.4, 86, 180),
+ 'U5': (152, 95, 0), 'C16': (156, 99, 0), 'NT1': (170, 96, 90),
  'A1': (74, 104, 90), 'U6': (116, 82, 0), 'U7': (98, 78, 0), 'RV1': (128, 76, 0), 'U4': (118, 66, 0),
  'U2': (34, 80, 0), 'J3': (8, 72, 0), 'J4': (8, 84, 0), 'Q4': (36, 104, 0), 'J7': (8, 98, 0), 'J6': (8, 110, 0),
  'J8': (104, 114, 90), 'J9': (126, 114, 90),
@@ -73,12 +81,15 @@ for r, (x, y, a) in FIXED.items(): place(r, x, y, a)
 
 # ---- greedy placement of small parts near the parts they connect to ----
 placed = [bbox(fps[r]) for r in FIXED]
+def rect(x1, y1, x2, y2): return pcbnew.BOX2I(pcbnew.VECTOR2I(mm(x1), mm(y1)), pcbnew.VECTOR2I(mm(x2 - x1), mm(y2 - y1)))
+RESERVED = [rect(59.5, 10.5, 84, 16.5), rect(68.2, 16.5, 72.5, 30)]   # SW link/SW path, G2 corridor
 def inflate(bb, d):
     b = pcbnew.BOX2I(bb.GetOrigin(), bb.GetSize()); b.Inflate(mm(d)); return b
 def free(bb):
     if bb.GetLeft() < mm(1.5) or bb.GetTop() < mm(1.5) or bb.GetRight() > mm(W - 1.5) or bb.GetBottom() > mm(H - 1.5): return False
     ib = inflate(bb, 0.6)
-    return not any(ib.Intersects(o) for o in placed)
+    if bb.GetTop() < mm(6) and bb.GetLeft() < mm(82) and bb.GetRight() > mm(16): return False   # heatsink behind Q1-Q3 tabs
+    return not any(ib.Intersects(o) for o in placed + RESERVED)
 GLOBAL = {'PGND', 'AGND', '+5V', '+12V', '+42V', 'VREF'}
 netpos = {}
 for r in FIXED:
@@ -113,6 +124,30 @@ for ref in order:
     for pad in fp.Pads():
         n = pad.GetNetname()
         if n: netpos.setdefault(n, []).append(pad.GetPosition())
+
+
+# ---- hand-routed power loop (locked; the autorouter keeps it) ----
+# Hot loop: C2/C8 (+42V) -> Q1 D -> Q1 S = SW -> Q2 D -> Q2 S (PGND) -> B.Cu PGND pour -> C2/C8 (-).
+# +42V and SW run on F.Cu right above the solid B.Cu PGND pour, so the loop area is ~10 x 8 mm.
+def trk(net, layer, w, *pts):
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        t = pcbnew.PCB_TRACK(board); t.SetStart(pcbnew.VECTOR2I(mm(x1), mm(y1))); t.SetEnd(pcbnew.VECTOR2I(mm(x2), mm(y2)))
+        t.SetWidth(mm(w)); t.SetLayer(layer); t.SetNet(nets[net]); t.SetLocked(True); board.Add(t)
+def pad(ref, num):
+    p = [p for p in fps[ref].Pads() if p.GetNumber() == num][0].GetPosition(); return (pcbnew.ToMM(p.x), pcbnew.ToMM(p.y))
+F, B = pcbnew.F_Cu, pcbnew.B_Cu
+q1d, q1s, q2d = pad('Q1', '2'), pad('Q1', '3'), pad('Q2', '2')
+c2p, c8p, d4s, r6s, l1s = pad('C2', '1'), pad('C8', '1'), pad('D4', '2'), pad('R6', '1'), pad('L1', '1')
+trk('+42V', F, 2.0, q1d, (q1d[0], c2p[1] - 2.0), c2p, c8p)                      # input caps -> Q1 drain
+yl = c2p[1] - 2.3                                                                 # SW link under the pin row (B.Cu)
+trk('SW', B, 1.6, q1s, d4s, (d4s[0] + 1.0, yl))
+trk('SW', B, 2.0, (d4s[0] + 1.0, yl), (q2d[0], yl))
+trk('SW', B, 1.6, (q2d[0], yl), q2d)
+trk('SW', F, 1.6, q2d, (q2d[0], yl))                                              # Q2 drain -> snubber -> L1
+trk('SW', F, 2.0, (q2d[0], yl), r6s, l1s)
+# Kelvin taps: the sense nets touch the shunt only at its own pads
+trk('OUTN', F, 0.5, pad('R9', '1'), pad('NT2', '1'))
+trk('PGND', F, 0.5, pad('R9', '2'), pad('NT3', '1'))
 
 # keep refs readable, values off copper
 for fp in board.GetFootprints():

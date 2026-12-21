@@ -133,8 +133,8 @@ with schemdraw.Drawing(file=OUT + 's3.svg', show=False) as d:
     u5 = d.add(e.Ic(pins=[e.IcPin('IN−', pin='4', side='left'), e.IcPin('IN+', pin='3', side='left'), e.IcPin('VS', pin='5', side='top'),
                          e.IcPin('GND', pin='2', side='bot'), e.IcPin('OUT', pin='1', side='right')],
                     size=(3.2, 2.2), label='U5\nINA180A1', lblsize=8, lsize=8, plblsize=7, pinspacing=1.0).theta(0).at((3.6, 0.2)))
-    d.add(e.Resistor().at(u5['IN+']).left(2.0).reverse().label('R10 10Ω', fontsize=7.5)); tag(d, 'OUTN', d.here, 180)
-    d.add(e.Line().at(u5['IN−']).left(2.0)); tag(d, 'PGND@R9', d.here, 180)
+    d.add(e.Resistor().at(u5['IN+']).left(2.0).reverse().label('R10 10Ω', fontsize=7.5)); tag(d, 'OUTN@R9 (NT2)', d.here, 180)
+    d.add(e.Line().at(u5['IN−']).left(2.0)); tag(d, 'PGND@R9 (NT3)', d.here, 180)
     d.add(e.Line().at(u5.VS).up(0.5)); tag(d, '+5V', d.here, 90); gnd(d, u5.GND, 'AGND')
     d.add(e.Line().at(u5.OUT).right(0.6)); io = d.here; dot(d, io)
     d.add(e.Resistor().at(io).right(2.0).label('R11 100Ω', fontsize=7.5)); c = d.here

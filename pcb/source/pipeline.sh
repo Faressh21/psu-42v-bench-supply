@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-cd ./pcb
+cd "$(dirname "$0")"
 rm -rf out && python3 make_board.py out && python3 route.py out
 (cd out && timeout 1200 xvfb-run -a java -jar ../freerouting.jar -de board.dsn -do board.ses -mp ${MP:-60} -dct 0 > fr.log 2>&1)
 python3 finish.py out
